@@ -90,7 +90,7 @@
 <h2 id="when-the-browser-disagrees">When the browser disagrees</h2>
 <ol>
 <li><strong>The remote address in developer tools differs from the answer in <code>dig</code>.</strong> Check for multiple candidates, IPv6, a separate browser resolver or a reused connection.</li>
-<li><strong>The address is unchanged but the page is stale.</strong> Here DNS cached addresses. For page responses, investigate the browser or CDN using <a href="/posts/response-cache/">HTTP Caching with ETags</a>.</li>
+<li><strong>The address is unchanged but the page is stale.</strong> In this example, DNS caches the server’s address. Check the HTTP cache in the browser or CDN for an older copy of the page.</li>
 <li><strong>An address came back but the connection failed.</strong> A successful lookup doesn’t guarantee a server is listening on that port. Return to <a href="/posts/localhost/">TCP Sockets and Ports</a>.</li>
 </ol>
 <p>Put the three articles into connection order. For a new HTTPS connection over TCP, a client with no local address first gets candidates through <strong>DNS</strong>. It uses an address and the service port to connect a <strong>TCP socket</strong>. Both the DNS traffic and the TCP packets travel through the <strong>network layers</strong>. TLS then verifies the server’s identity.</p>
